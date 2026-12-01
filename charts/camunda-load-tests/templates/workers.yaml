@@ -1,4 +1,7 @@
 {{- range $workerName, $worker := .Values.workers }}
+{{- $replicas := $worker.replicas | default $.Values.global.worker.replicas }}
+{{- $logLevel := $worker.logLevel | default $.Values.global.worker.logLevel }}
+{{- $resources := mergeOverwrite (deepCopy $.Values.global.worker.resources) ($worker.resources | default dict) }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -10,7 +13,7 @@ spec:
   selector:
     matchLabels:
       app: {{ $workerName }}
-  replicas: {{ $worker.replicas | default 3}}
+  replicas: {{ $replicas }}
   template:
     metadata:
       labels:
@@ -42,9 +45,9 @@ spec:
                 -XX:+ExitOnOutOfMemoryError
                 -XX:+HeapDumpOnOutOfMemoryError
                 -XX:HeapDumpPath=/heap-dumps
-            {{- if $worker.logLevel }}
+            {{- if $logLevel }}
             - name: LOG_LEVEL
-              value: {{ $worker.logLevel | quote }}
+              value: {{ $logLevel | quote }}
             {{- end }}
             {{- if $.Values.saas.enabled }}
             - name: ZEEBE_REST_ADDRESS
@@ -148,13 +151,13 @@ spec:
             - name: LOAD_TESTER_WORKER_CORRELATION_KEY_VARIABLE_NAME
               value: {{ $worker.message.correlationVariable | quote }}
             {{- end }}
-            {{- if $worker.logLevel }}
+            {{- if $logLevel }}
             - name: LOGGING_LEVEL_IO_CAMUNDA_ZEEBE
-              value: {{ $worker.logLevel | quote }}
+              value: {{ $logLevel | quote }}
             {{- end }}
-          {{- if $worker.resources }}
+          {{- if $resources }}
           resources:
-            {{- toYaml $worker.resources | nindent 12 }}
+            {{- toYaml $resources | nindent 12 }}
           {{- end }}
           ports:
             - containerPort: 9600
@@ -165,12 +168,12 @@ spec:
             handlers, and Kubernetes rejects a probe with more than one.
             This applies to both probes.
           */ -}}
-          {{- $startupProbe := mergeOverwrite (deepCopy $.Values.workerDefaults.startupProbe) ($worker.startupProbe | default dict) }}
+          {{- $startupProbe := mergeOverwrite (deepCopy $.Values.global.worker.startupProbe) ($worker.startupProbe | default dict) }}
           {{- if $startupProbe.enabled }}
           startupProbe:
             {{- toYaml (omit $startupProbe "enabled") | nindent 12 }}
           {{- end }}
-          {{- $readinessProbe := mergeOverwrite (deepCopy $.Values.workerDefaults.readinessProbe) ($worker.readinessProbe | default dict) }}
+          {{- $readinessProbe := mergeOverwrite (deepCopy $.Values.global.worker.readinessProbe) ($worker.readinessProbe | default dict) }}
           {{- if $readinessProbe.enabled }}
           readinessProbe:
             {{- toYaml (omit $readinessProbe "enabled") | nindent 12 }}
