@@ -3,6 +3,34 @@ entries:
   camunda-load-tests:
   - annotations:
       artifacthub.io/changes: |
+        - kind: fixed
+          description: "set global worker configuration in global.workers"
+        - kind: fixed
+          description: "apply the default probes to every load test worker"
+      artifacthub.io/containsSecurityUpdates: "false"
+      artifacthub.io/links: |
+        - name: Zeebe Repo
+          url: https://github.com/camunda/camunda
+        - name: Zeebe Docs
+          url: https://docs.camunda.io/docs/components/zeebe/zeebe-overview/
+    apiVersion: v2
+    appVersion: 8.8.0
+    created: "2026-12-02T07:20:43.537988767Z"
+    description: A Helm chart for Camunda load tests
+    digest: 82a46a7049fd1c04c3f2d9ccfcac4be9bfb2c9579aa8dbe52bbcf2e04133f81f
+    maintainers:
+    - email: christopher.kujawa@camunda.com
+      name: ChrisKujawa
+    name: camunda-load-tests
+    sources:
+    - https://github.com/camunda/camunda-load-tests-helm
+    - https://github.com/camunda/camunda
+    type: application
+    urls:
+    - https://github.com/camunda/camunda-load-tests-helm/releases/download/camunda-load-tests-0.1.18/camunda-load-tests-0.1.18.tgz
+    version: 0.1.18
+  - annotations:
+      artifacthub.io/changes: |
         - kind: added
           description: "default the load test applications to the REST API"
         - kind: added
@@ -483,4 +511,4 @@ entries:
     urls:
     - https://github.com/camunda/camunda-load-tests-helm/releases/download/camunda-load-tests-0.1.1/camunda-load-tests-0.1.1.tgz
     version: 0.1.1
-generated: "2026-11-24T18:35:28.7803004Z"
+generated: "2026-12-02T07:20:43.538059973Z"
