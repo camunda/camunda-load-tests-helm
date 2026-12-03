@@ -12,7 +12,7 @@ Generate the common annotations for deployments.
 {{ if $.Values.global.extraConfig -}}
 checksum/config: {{ $.Values.global.extraConfig | toYaml | sha256sum }}
 {{- end }}
-{{ if $.Values.saas.enabled -}}
+{{ if $.Values.oidc.enabled -}}
 checksum/saas-credentials: {{ include (print $.Template.BasePath "/credentials.yaml") . | sha256sum }}
 {{- end }}
 {{- end -}}
@@ -40,8 +40,8 @@ Create a default fully qualified credentials name.
 We truncate at 63 chars because some Kubernetes name fields are limited to this (by the DNS naming spec).
 */}}
 {{- define "camunda-load-tests.credentials-name" -}}
-{{- if .Values.saas.credentials.existingSecret }}
-{{- .Values.saas.credentials.existingSecret }}
+{{- if .Values.oidc.credentials.existingSecret }}
+{{- .Values.oidc.credentials.existingSecret }}
 {{- else }}
 {{- printf "%s-credentials" .Release.Name | trunc 63 | trimSuffix "-" }}
 {{- end }}
