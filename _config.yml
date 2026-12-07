@@ -1,0 +1,18 @@
+plugins:
+  # Turn README.md and the other Markdown files into pages without front matter.
+  - jekyll-optional-front-matter
+  # Serve README.md of a folder as its index page.
+  - jekyll-readme-index
+  # Rewrite relative links to Markdown files into site URLs.
+  - jekyll-relative-links
+
+# jekyll-optional-front-matter skips CONTRIBUTING.md unless it is listed here.
+include:
+  - CONTRIBUTING.md
+
+optional_front_matter:
+  # Do not also publish the raw .md copy of each page.
+  remove_originals: true
+
+relative_links:
+  enabled: true

@@ -89,7 +89,7 @@ helm uninstall YOUR_RELEASE_NAME
 The following sections contain the configuration values for the chart and each sub-chart. All of them can be overwritten
 via a separate `values.yaml` file.
 
-Check out the default [values.yaml](values.yaml) file, which contains the same content and documentation.
+Check out the default [values.yaml](https://github.com/camunda/camunda-load-tests-helm/blob/main/charts/camunda-load-tests/values.yaml) file, which contains the same content and documentation.
 
 > **Note**
 > For more details about deploying Camunda Platform 8 on Kubernetes, please visit the
