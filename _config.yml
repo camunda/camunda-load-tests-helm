@@ -1,0 +1,3 @@
+# GitHub Pages skips CONTRIBUTING.md unless it is listed here.
+include:
+  - CONTRIBUTING.md

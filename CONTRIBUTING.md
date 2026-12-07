@@ -54,7 +54,7 @@ We have the following expectation on PR's:
 To have a smooth contribution experience, before working on a new PR make sure to use the exact Helm version
 that's currently used in the repo.
 
-Helm version is set in the [.tool-versions](./.tool-versions) file, so you can use [asdf version manager](https://github.com/asdf-vm/asdf) to install Helm locally or just install the same version manually.
+Helm version is set in the [.tool-versions](https://github.com/camunda/camunda-load-tests-helm/blob/main/.tool-versions) file, so you can use [asdf version manager](https://github.com/asdf-vm/asdf) to install Helm locally or just install the same version manually.
 
 To install the Helm version that's used in this repo using `asdf`, in the repo root, run:
 
@@ -121,7 +121,7 @@ As mentioned earlier we expect unit tests on new contributions. The unit tests (
 
 We write new golden file tests, for default values, where we can compare a complete manifest with his properties.
 Most of the golden file tests are part of the `goldenfiles_test.go` in the corresponding sub-chart testing directory.
-For an example see [test/golden_test.go](charts/camunda-load-tests/test/golden_test.go).
+For an example see [test/golden_test.go](https://github.com/camunda/camunda-load-tests-helm/blob/main/charts/camunda-load-tests/test/golden_test.go).
 
 If the complete manifest can be enabled by a toggle, we also write a golden file test. This test is part of `<manifestFileName>_test.go` file. The `<manifestFileName>` corresponds to the template filename we have in the sub-chart `templates` dir. For example, the prometheus [servicemonitor](charts/camunda-platform/templates/service-monitor.yaml) can be enabled by a toggle. This means we write a golden file test in [servicemonitor_test.go](charts/camunda-platform/test/servicemonitor_test.go).
 
@@ -164,16 +164,16 @@ _Conjunction:_
 - [configuration] for section/group of variables
 
 All variables and the corresponding documentation are reflected in the
-[README](charts/camunda-load-tests/README.md).
+[README](https://github.com/camunda/camunda-load-tests-helm/blob/main/charts/camunda-load-tests/README.md).
 Please make sure to update the README as well, if changing or adding new variables. Their exist an
 helper script ([convertValuesDoc.sh](charts/load-test/convertValuesDoc.sh)) to generate a markdown like structure based on the `.yaml` file documentation.
 
 ## CI
 
-CI is performed via GitHub Actions [workflow](.github/workflows). Currently, CI consists of:
+CI is performed via GitHub Actions [workflow](https://github.com/camunda/camunda-load-tests-helm/tree/main/.github/workflows). Currently, CI consists of:
 
-- [chart linting](/.github/workflows/chart-validate.yml)
-- [a suite of golden file/unit tests](/.github/workflows/build.yaml)
+- [chart linting](https://github.com/camunda/camunda-load-tests-helm/blob/main/.github/workflows/chart-validate.yaml)
+- [a suite of golden file/unit tests](https://github.com/camunda/camunda-load-tests-helm/blob/main/.github/workflows/build.yaml)
 
 ## Resources
 
