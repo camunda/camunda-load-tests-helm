@@ -20,7 +20,7 @@ It can be executed against any Camunda Platform 8 cluster, either self-managed o
 ## Installation
 
 Find out more details about different installation and deployment options
-on the [Camunda load test Helm chart README](./charts/camunda-load-tests/README.md).
+on the [Camunda load test Helm chart README](https://github.com/camunda/camunda-load-tests-helm/blob/main/charts/camunda-load-tests/README.md).
 
 ## Contributing
 
@@ -31,7 +31,7 @@ We value all feedback and contributions. To start contributing to this project, 
 - Familiarize yourself with the
   [contribution guide](./CONTRIBUTING.md).
 - Find more information about configuring and deploying the Camunda load tests
-  [Helm chart](charts/camunda-load-tests/README.md).
+  [Helm chart](https://github.com/camunda/camunda-load-tests-helm/blob/main/charts/camunda-load-tests/README.md).
 
 ## Versioning
 
@@ -40,12 +40,12 @@ Since it is mostly for internal use we will not release a 1.x version soon.
 
 ## Releasing
 
-Please visit the [Camunda Load Tests release guide](./RELEASE.md) to find out how to release the charts.
+Please visit the [Camunda Load Tests release guide](https://github.com/camunda/camunda-load-tests-helm/blob/main/RELEASE.md) to find out how to release the charts.
 
 ## License
 
 Camunda load tests Helm charts are licensed under the open-source Apache License 2.0.
-Please see [LICENSE](LICENSE) for details.
+Please see [LICENSE](https://github.com/camunda/camunda-load-tests-helm/blob/main/LICENSE) for details.
 
 For Camunda Platform 8 components, please visit
 [licensing information page](https://docs.camunda.io/docs/reference/licenses).
