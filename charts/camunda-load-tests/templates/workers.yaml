@@ -186,6 +186,9 @@ spec:
               mountPath: /usr/local/camunda/config/load-test-config.yaml
               subPath: load-test-config.yaml
 {{- end }}
+{{- with $.Values.global.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+{{- end }}
       volumes:
         - name: heap-dumps
           emptyDir: {}
@@ -194,6 +197,9 @@ spec:
           configMap:
             name: load-test-config
             defaultMode: 0754
+{{- end }}
+{{- with $.Values.global.extraVolumes }}
+        {{- toYaml . | nindent 8 }}
 {{- end }}
 
 ---

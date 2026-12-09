@@ -46,6 +46,19 @@ global:
     # For the new Spring Boot-based load tester, use standard Spring relaxed binding:
     # - name: LOAD_TESTER_MONITOR_DATA_AVAILABILITY
     #   value: "false"
+  # global.extraVolumes defines extra volumes for all load test applications, for example a
+  # ConfigMap with process models and payloads. Mount them with global.extraVolumeMounts.
+  extraVolumes: []
+    # - name: load-test-models
+    #   configMap:
+    #     name: load-test-models
+  # global.extraVolumeMounts defines extra volume mounts for all load test applications. Each
+  # entry refers to a volume in global.extraVolumes. A mounted file can then be used as a path,
+  # for example starter.bpmnXmlPath=/models/my-process.bpmn or starter.payloadPath=/models/payload.json.
+  extraVolumeMounts: []
+    # - name: load-test-models
+    #   mountPath: /models
+    #   readOnly: true
     #
     # Environment variables values can also be fetched from ConfigMaps or Secrets using valueFrom, e.g.:
     # - name: CLOUD_CREDENTIALS
