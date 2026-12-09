@@ -52,9 +52,12 @@ global:
     # - name: load-test-models
     #   configMap:
     #     name: load-test-models
-  # global.extraVolumeMounts defines extra volume mounts for all load test applications. Each
-  # entry refers to a volume in global.extraVolumes. A mounted file can then be used as a path,
-  # for example starter.bpmnXmlPath=/models/my-process.bpmn or starter.payloadPath=/models/payload.json.
+  # global.extraVolumeMounts defines extra volume mounts for all load test applications (the
+  # starter and all workers). Each entry refers to a volume in global.extraVolumes. A mounted file
+  # can then be used as a path, for example:
+  # - starter.bpmnXmlPath=/models/my-process.bpmn (the process model that the starter deploys)
+  # - starter.payloadPath=/models/start-payload.json (the variables of each new instance)
+  # - workers.worker.payloadPath=/models/worker-payload.json (the variables of each completed job)
   extraVolumeMounts: []
     # - name: load-test-models
     #   mountPath: /models
