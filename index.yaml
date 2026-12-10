@@ -3,6 +3,32 @@ entries:
   camunda-load-tests:
   - annotations:
       artifacthub.io/changes: |
+        - kind: added
+          description: "add extra volumes to the load test applications"
+      artifacthub.io/containsSecurityUpdates: "false"
+      artifacthub.io/links: |
+        - name: Zeebe Repo
+          url: https://github.com/camunda/camunda
+        - name: Zeebe Docs
+          url: https://docs.camunda.io/docs/components/zeebe/zeebe-overview/
+    apiVersion: v2
+    appVersion: 8.8.0
+    created: "2026-12-10T11:20:24.373053633Z"
+    description: A Helm chart for Camunda load tests
+    digest: c77b9d640efd1fa738bd0bcd32908d2399e21e1abc9af8a2cc3d36987f682570
+    maintainers:
+    - email: christopher.kujawa@camunda.com
+      name: ChrisKujawa
+    name: camunda-load-tests
+    sources:
+    - https://github.com/camunda/camunda-load-tests-helm
+    - https://github.com/camunda/camunda
+    type: application
+    urls:
+    - https://github.com/camunda/camunda-load-tests-helm/releases/download/camunda-load-tests-0.2.1/camunda-load-tests-0.2.1.tgz
+    version: 0.2.1
+  - annotations:
+      artifacthub.io/changes: |
         - kind: changed
           description: "rename the saas values key to oidc"
       artifacthub.io/containsSecurityUpdates: "false"
@@ -561,4 +587,4 @@ entries:
     urls:
     - https://github.com/camunda/camunda-load-tests-helm/releases/download/camunda-load-tests-0.1.1/camunda-load-tests-0.1.1.tgz
     version: 0.1.1
-generated: "2026-12-04T07:27:34.043765613Z"
+generated: "2026-12-10T11:20:24.373283125Z"
