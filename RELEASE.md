@@ -1,14 +1,10 @@
 # Camunda Load Test Helm Chart Release Process
 
-The charts are build, linted and tested on every push to the main branch. If the chart version
-(in `Chart.yaml`) changes a new GitHub release with the corresponding packaged helm chart is
-created. The charts are hosted via GitHub pages and use the release artifacts. We use the
-[chart-releaser-action](https://github.com/helm/chart-releaser-action) to release the charts.
-
-## Update Camunda Platform Helm chart
-
-Before the release make sure that the Chart version, in the [Chart.yaml](charts/camunda-load-tests/Chart.yaml) is up-to-date.
-This should be also done automatically via dependabot.
+The charts are built, linted and tested on each pull request. A release starts when a release
+pull request gets the `release` label. Then the [Chart - Release](.github/workflows/chart-release.yaml)
+workflow creates a GitHub release with the packaged chart, with the
+[chart-releaser-action](https://github.com/helm/chart-releaser-action). The charts are hosted via
+GitHub pages and use the release artifacts.
 
 ## Process
 
@@ -37,13 +33,17 @@ This action will:
 - Push updated `release` branch to the repo.
 - Generate a link to open a PR with prefilled title and template.
 
+By default, the patch version increases. For a minor version, run
+`is_minor_version=1 make release.chores`. The workflow below supports only a patch version.
+
 > [!Note]
 >
 > If you are using macOS or Windows, the `make release.chores` command might not work as expected.
 > Instead, you can run the [Chart - Prepare Release](https://github.com/camunda/camunda-load-tests-helm/actions/workflows/chart-prepare-release.yaml) workflow.
 > The link to open the pull request will be shown in the workflow logs.
 
-Next, all that you need to open the PR using the generated link and follow th checklist there.
+Next, open the PR with the generated link and follow the checklist there. When all checks pass,
+add the `release` label to the PR. This publishes the chart. Then merge the PR.
 
 > **Note**
 >
