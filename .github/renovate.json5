@@ -22,6 +22,19 @@
     },
   ],
 
+  "packageRules": [
+    {
+      // k8s.io/api, apimachinery and client-go must move together: a mixed
+      // set fails to compile. client-go is an indirect dependency, which
+      // Renovate skips unless enabled here.
+      "matchManagers": ["gomod"],
+      "matchPackageNames": ["k8s.io/**"],
+      "matchDepTypes": ["require", "indirect"],
+      "enabled": true,
+      "groupName": "kubernetes modules",
+    },
+  ],
+
   "automerge": true,
   "platformAutomerge": true,
 }
