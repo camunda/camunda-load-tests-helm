@@ -1,4 +1,9 @@
-{{- if .Values.global.extraConfig }}
+{{- if include "camunda-load-tests.starterLoadsConfigFile" . }}
+{{- $config := deepCopy (.Values.global.extraConfig | default dict) }}
+{{- if .Values.starter.extraResources }}
+{{- /* A list is replaced as a whole, so the starter reads exactly these resources. */}}
+{{- $config = mustMergeOverwrite $config (dict "load-tester" (dict "starter" (dict "extra-bpmn-models" .Values.starter.extraResources))) }}
+{{- end }}
 kind: ConfigMap
 apiVersion: v1
 metadata:
@@ -8,5 +13,5 @@ metadata:
 data:
   load-test-config.yaml: |
     # Extra configuration for the load test applications
-    {{- .Values.global.extraConfig | toYaml | nindent 4 -}}
+    {{- $config | toYaml | nindent 4 -}}
 {{- end }}

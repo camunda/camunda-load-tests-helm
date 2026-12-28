@@ -88,3 +88,11 @@ Create the name of the service account to use
 {{- default "default" .Values.serviceAccount.name }}
 {{- end }}
 {{- end }}
+
+{{/*
+Whether the starter loads the load-test-config file. The file holds global.extraConfig and the
+extra resources of the starter.
+*/}}
+{{- define "camunda-load-tests.starterLoadsConfigFile" -}}
+{{- if or .Values.global.extraConfig .Values.starter.extraResources -}}true{{- end -}}
+{{- end }}

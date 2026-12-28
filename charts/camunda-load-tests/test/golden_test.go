@@ -56,7 +56,7 @@ func TestGoldenWorkers(t *testing.T) {
 func TestGoldenExtendedStarter(t *testing.T) {
 	chartPath, err := filepath.Abs("../")
 	require.NoError(t, err)
-	templateNames := []string{"starter"}
+	templateNames := []string{"starter", "load-test-config"}
 
 	values := map[string]string{
 		"starter.logLevel":          "INFO",
