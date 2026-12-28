@@ -57,10 +57,8 @@ spec:
               value: "real"
             - name: LOAD_TESTER_STARTER_BPMN_XML_PATH
               value: "bpmn/real.bpmn"
-            - name: LOAD_TESTER_STARTER_EXTRA_BPMN_MODELS_0_
-              value: "bpmn/extra.bpmn"
-            - name: LOAD_TESTER_STARTER_EXTRA_BPMN_MODELS_1_
-              value: "bpmn/extra.dmn"
+            - name: LOAD_TESTER_STARTER_EXTRA_BPMN_MODELS
+              value: "bpmn/extra.bpmn,bpmn/extra.dmn"
             - name: LOAD_TESTER_STARTER_BUSINESS_KEY
               value: "customerId"
             - name: LOAD_TESTER_STARTER_PAYLOAD_PATH

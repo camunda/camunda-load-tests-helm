@@ -157,6 +157,60 @@ func TestSpringBootEnvVarsStarterDurationLimitNotSetByDefault(t *testing.T) {
 	assert.False(t, exists, "LOAD_TESTER_STARTER_DURATION_LIMIT should not be set by default")
 }
 
+func TestSpringBootEnvVarsStarterExtraResources(t *testing.T) {
+	// Verify that the extra resources are passed as ONE comma-separated variable. The starter
+	// cannot bind indexed variables (LOAD_TESTER_STARTER_EXTRA_BPMN_MODELS_0_), a gap in the
+	// indices would silently drop every resource after it.
+	chartPath, err := filepath.Abs("../")
+	require.NoError(t, err)
+
+	options := &helm.Options{
+		KubectlOptions: k8s.NewKubectlOptions("", "", "load-test-"+strings.ToLower(random.UniqueId())),
+		SetValues: map[string]string{
+			"starter.extraResources": "{bpmn/refundingProcess.bpmn,bpmn/determineFraudRatingConfidence.dmn}",
+		},
+	}
+
+	output := helm.RenderTemplate(t, options, chartPath, "load-test", []string{"templates/starter.yaml"})
+	var deployment appsv1.Deployment
+	helm.UnmarshalK8SYaml(t, output, &deployment)
+
+	envVars := make(map[string]string)
+	for _, env := range deployment.Spec.Template.Spec.Containers[0].Env {
+		envVars[env.Name] = env.Value
+	}
+
+	assert.Equal(t,
+		"bpmn/refundingProcess.bpmn,bpmn/determineFraudRatingConfidence.dmn",
+		envVars["LOAD_TESTER_STARTER_EXTRA_BPMN_MODELS"])
+	for name := range envVars {
+		assert.False(t, strings.HasPrefix(name, "LOAD_TESTER_STARTER_EXTRA_BPMN_MODELS_"),
+			"indexed variable %s should not be set", name)
+	}
+}
+
+func TestSpringBootEnvVarsStarterExtraResourcesNotSetByDefault(t *testing.T) {
+	// Verify that the variable is NOT set when no extra resources are configured
+	chartPath, err := filepath.Abs("../")
+	require.NoError(t, err)
+
+	options := &helm.Options{
+		KubectlOptions: k8s.NewKubectlOptions("", "", "load-test-"+strings.ToLower(random.UniqueId())),
+	}
+
+	output := helm.RenderTemplate(t, options, chartPath, "load-test", []string{"templates/starter.yaml"})
+	var deployment appsv1.Deployment
+	helm.UnmarshalK8SYaml(t, output, &deployment)
+
+	envVars := make(map[string]string)
+	for _, env := range deployment.Spec.Template.Spec.Containers[0].Env {
+		envVars[env.Name] = env.Value
+	}
+
+	_, exists := envVars["LOAD_TESTER_STARTER_EXTRA_BPMN_MODELS"]
+	assert.False(t, exists, "LOAD_TESTER_STARTER_EXTRA_BPMN_MODELS should not be set by default")
+}
+
 func TestSpringBootEnvVarsWorker(t *testing.T) {
 	// Verify that Spring Boot env vars are correctly set for workers
 	chartPath, err := filepath.Abs("../")
