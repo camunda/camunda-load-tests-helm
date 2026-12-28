@@ -132,9 +132,9 @@ spec:
             - name: LOAD_TESTER_STARTER_BPMN_XML_PATH
               value: {{ .Values.starter.bpmnXmlPath | quote }}
             {{- end }}
-            {{- range $index, $value := .Values.starter.extraResources }}
-            - name: LOAD_TESTER_STARTER_EXTRA_BPMN_MODELS_{{ $index }}_
-              value: {{ $value | quote }}
+            {{- if .Values.starter.extraResources }}
+            - name: LOAD_TESTER_STARTER_EXTRA_BPMN_MODELS
+              value: {{ join "," .Values.starter.extraResources | quote }}
             {{- end }}
             {{- if .Values.starter.businessKey }}
             - name: LOAD_TESTER_STARTER_BUSINESS_KEY
